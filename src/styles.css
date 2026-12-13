@@ -95,3 +95,31 @@ header h1 em{display:inline-block;text-shadow:0 0 24px rgba(105,240,198,.55);ani
 .app.light .modal{color:#263e45}.app.light .modal p{color:#70868c}.app.light .close{color:#637d83}
 .app.light .avatar{box-shadow:0 5px 16px rgba(57,179,149,.18)}
 @media(prefers-reduced-motion:reduce){.app.light .orb-bg{animation:none!important}}
+
+
+/* Cursor torch: directional light cone and fine glass refraction streaks */
+.glass{--angle:0rad}
+.glass:after{
+  inset:-1px;
+  transform:none;
+  opacity:0;
+  border-radius:inherit;
+  background:
+    repeating-linear-gradient(var(--angle),transparent 0 13px,rgba(222,255,250,.20) 13.5px,transparent 14.5px 27px),
+    conic-gradient(from calc(var(--angle) - 25deg) at var(--mx) var(--my),transparent 0deg,rgba(122,255,224,.16) 13deg,rgba(255,255,255,.28) 24deg,rgba(126,196,255,.13) 34deg,transparent 50deg 360deg),
+    radial-gradient(ellipse 190px 145px at var(--mx) var(--my),rgba(255,255,255,.18),rgba(112,255,222,.08) 42%,transparent 76%);
+  background-blend-mode:screen;
+  mask-image:radial-gradient(ellipse 230px 175px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.82) 42%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 230px 175px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.82) 42%,transparent 100%);
+  transition:opacity .12s ease;
+}
+.glass:hover:after{transform:none;opacity:1}
+.glass:before{transition:opacity .12s ease}
+.app.light .glass:after{
+  background:
+    repeating-linear-gradient(var(--angle),transparent 0 13px,rgba(255,255,255,.62) 13.5px,transparent 14.5px 27px),
+    conic-gradient(from calc(var(--angle) - 25deg) at var(--mx) var(--my),transparent 0deg,rgba(83,208,178,.16) 13deg,rgba(255,255,255,.72) 24deg,rgba(119,167,255,.15) 34deg,transparent 50deg 360deg),
+    radial-gradient(ellipse 190px 145px at var(--mx) var(--my),rgba(255,255,255,.55),rgba(112,224,204,.12) 42%,transparent 76%);
+}
+@media(max-width:760px){.glass:after{display:none}}
+@media(prefers-reduced-motion:reduce){.glass:after{display:none}}
