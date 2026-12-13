@@ -97,54 +97,11 @@ header h1 em{display:inline-block;text-shadow:0 0 24px rgba(105,240,198,.55);ani
 @media(prefers-reduced-motion:reduce){.app.light .orb-bg{animation:none!important}}
 
 
-/* Ocean bubble: a soft, iridescent glass sphere follows the pointer */
-.glass:after{
-  inset:0;
-  transform:none;
-  opacity:0;
-  border-radius:inherit;
-  pointer-events:none;
-  background:
-    radial-gradient(circle 92px at var(--mx) var(--my),
-      transparent 0 61%,
-      rgba(255,255,255,.06) 62%,
-      rgba(143,242,255,.28) 64%,
-      rgba(255,255,255,.58) 65%,
-      rgba(180,151,255,.22) 67%,
-      rgba(94,229,219,.13) 69%,
-      transparent 73%),
-    radial-gradient(ellipse 47px 20px at calc(var(--mx) - 25px) calc(var(--my) - 48px),
-      rgba(255,255,255,.48),rgba(255,255,255,.12) 42%,transparent 78%),
-    radial-gradient(circle 92px at var(--mx) var(--my),
-      rgba(255,255,255,.10),rgba(108,218,245,.08) 38%,
-      rgba(172,151,255,.07) 58%,transparent 72%),
-    radial-gradient(ellipse 18px 7px at calc(var(--mx) + 29px) calc(var(--my) + 49px),
-      rgba(255,255,255,.22),transparent 82%);
-  mix-blend-mode:screen;
-  filter:saturate(135%);
-  -webkit-mask-image:radial-gradient(circle 104px at var(--mx) var(--my),#000 0 75%,transparent 100%);
-  mask-image:radial-gradient(circle 104px at var(--mx) var(--my),#000 0 75%,transparent 100%);
-  transition:opacity .28s ease;
-}
-.glass:hover:after{transform:none;opacity:1}
-.glass:before{transition:opacity .28s ease}
-.app.light .glass:after{
-  background:
-    radial-gradient(circle 92px at var(--mx) var(--my),
-      transparent 0 61%,
-      rgba(78,170,202,.12) 62%,
-      rgba(255,255,255,.94) 64%,
-      rgba(139,124,218,.25) 66%,
-      rgba(76,197,190,.2) 68%,
-      transparent 73%),
-    radial-gradient(ellipse 47px 20px at calc(var(--mx) - 25px) calc(var(--my) - 48px),
-      rgba(255,255,255,.95),rgba(255,255,255,.34) 42%,transparent 78%),
-    radial-gradient(circle 92px at var(--mx) var(--my),
-      rgba(255,255,255,.23),rgba(100,203,225,.10) 38%,
-      rgba(173,153,239,.09) 58%,transparent 72%),
-    radial-gradient(ellipse 18px 7px at calc(var(--mx) + 29px) calc(var(--my) + 49px),
-      rgba(255,255,255,.75),transparent 82%);
-  mix-blend-mode:normal;
-}
-@media(max-width:760px){.glass:after{display:none}}
-@media(prefers-reduced-motion:reduce){.glass:after{display:none}}
+
+/* A small ocean-glass bubble drifts diagonally, pops at the far corner, then returns */
+.ocean-bubble{position:fixed;left:0;top:0;width:38px;height:38px;border-radius:50%;z-index:0;pointer-events:none;opacity:0;will-change:transform,opacity;border:1px solid rgba(226,255,255,.7);background:radial-gradient(circle at 31% 24%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.48) 10%,transparent 25%),radial-gradient(circle at 68% 73%,rgba(93,228,230,.2),transparent 48%),radial-gradient(circle at 50% 50%,rgba(119,220,242,.09) 0 48%,rgba(172,150,255,.16) 63%,rgba(255,255,255,.3) 68%,rgba(104,230,221,.18) 74%,transparent 79%);box-shadow:inset -3px -4px 9px rgba(97,190,220,.16),inset 2px 2px 7px rgba(255,255,255,.55),0 0 18px rgba(107,220,232,.16);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+.ocean-bubble:before{content:"";position:absolute;width:8px;height:4px;left:8px;top:6px;border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.5px);transform:rotate(-32deg)}
+.ocean-bubble:after{content:"";position:absolute;width:4px;height:4px;right:7px;bottom:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 6px rgba(255,255,255,.6)}
+main{position:relative;z-index:1}
+.app.light .ocean-bubble{border-color:rgba(255,255,255,.95);box-shadow:inset -3px -4px 9px rgba(97,190,220,.12),inset 2px 2px 7px rgba(255,255,255,.9),0 0 18px rgba(107,190,232,.2)}
+@media(prefers-reduced-motion:reduce){.ocean-bubble{display:none}}
